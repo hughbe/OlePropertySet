@@ -12,12 +12,11 @@ Add the following line to your project's SwiftPM dependencies:
 
 ```swift
 import CompoundFileReader
-import MsgReader
+import OlePropertySet
 
 let data = Data(contentsOfFile: "<path-to-file>.doc")!
 let file = try CompoundFile(data: data)
-var rootStorage = file.rootStorage
-var dataStream = rootStorage.children["\u{0005}SummaryInformation"]!.dataStream
+var dataStream = try file.rootStorage["\u{0005}SummaryInformation"]!.readDataStream()
 let summaryInformation = try PropertySetStream(dataStream: &dataStream)
 print(summaryInformation)
 ```
