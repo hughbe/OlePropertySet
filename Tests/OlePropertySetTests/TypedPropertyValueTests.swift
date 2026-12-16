@@ -187,7 +187,7 @@ final class TypedPropertyValueTests: XCTestCase {
             let property = try TypedPropertyValue(dataStream: &dataStream, codePage: nil)
             XCTAssertEqual(.filetime, property.type)
             XCTAssertEqual(0, property.padding)
-            XCTAssertEqual(1204954199.0, (property.value as! Date).timeIntervalSince1970)
+            XCTAssertEqual(1204954199.934464, (property.value as! Date).timeIntervalSince1970, accuracy: 0.000001)
             XCTAssertEqual(0, dataStream.remainingCount)
         }
         do {

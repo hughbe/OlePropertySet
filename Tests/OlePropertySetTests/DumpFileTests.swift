@@ -162,8 +162,7 @@ final class DumpFileTests: XCTestCase {
         ] {
             let data = try getData(name: name, fileExtension: fileExtension)
             let file = try CompoundFile(data: data)
-            var rootStorage = file.rootStorage
-            var dataStream = rootStorage.children[storage]!.dataStream
+            var dataStream = try file.rootStorage[storage]!.readDataStream()
             let summaryInformation = try PropertySetStream(dataStream: &dataStream)
             print(DumpFileTests.dump(propertyStream: summaryInformation))
         }

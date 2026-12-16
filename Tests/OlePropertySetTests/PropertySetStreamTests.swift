@@ -121,8 +121,7 @@ final class PropertySetStreamTests: XCTestCase {
         do {
             let data = try getData(name: "sample", fileExtension: "doc")
             let file = try CompoundFile(data: data)
-            var rootStorage = file.rootStorage
-            var dataStream = rootStorage.children["\u{0005}SummaryInformation"]!.dataStream
+            var dataStream = try file.rootStorage["\u{0005}SummaryInformation"]!.readDataStream()
             let summaryInformation = try PropertySetStream(dataStream: &dataStream)
             print(summaryInformation)
         }
