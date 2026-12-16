@@ -12,7 +12,7 @@ Add the following line to your project's SwiftPM dependencies:
 
 ```swift
 import CompoundFileReader
-import MsgReader
+import OlePropertySet
 
 let data = Data(contentsOfFile: "<path-to-file>.doc")!
 let file = try CompoundFile(data: data)

@@ -46,11 +46,11 @@ final class PropertySetStreamTests: XCTestCase {
             XCTAssertEqual("Joe's document", summaryInformation.propertySet0.getProperty(id: 0x00000002) as String?)
             XCTAssertEqual("Job", summaryInformation.propertySet0.getProperty(id: 0x00000003) as String?)
             XCTAssertEqual("Joe", summaryInformation.propertySet0.getProperty(id: 0x00000004) as String?)
-            XCTAssertEqual("\0\0\0", summaryInformation.propertySet0.getProperty(id: 0x00000005) as String?)
-            XCTAssertEqual("\0\0\0", summaryInformation.propertySet0.getProperty(id: 0x00000006) as String?)
+            XCTAssertEqual("", summaryInformation.propertySet0.getProperty(id: 0x00000005) as String?)
+            XCTAssertEqual("", summaryInformation.propertySet0.getProperty(id: 0x00000006) as String?)
             XCTAssertEqual("Normal.dotm", summaryInformation.propertySet0.getProperty(id: 0x00000007) as String?)
             XCTAssertEqual("Cornelius", summaryInformation.propertySet0.getProperty(id: 0x00000008) as String?)
-            XCTAssertEqual("66\0", summaryInformation.propertySet0.getProperty(id: 0x00000009) as String?)
+            XCTAssertEqual("66", summaryInformation.propertySet0.getProperty(id: 0x00000009) as String?)
             XCTAssertEqual(-11644444980.0, (summaryInformation.propertySet0.getProperty(id: 0x0000000A) as Date?)!.timeIntervalSince1970)
             XCTAssertEqual(1150137180.0, (summaryInformation.propertySet0.getProperty(id: 0x0000000B) as Date?)!.timeIntervalSince1970)
             XCTAssertEqual(1157158680.0, (summaryInformation.propertySet0.getProperty(id: 0x0000000C) as Date?)!.timeIntervalSince1970)
@@ -58,7 +58,7 @@ final class PropertySetStreamTests: XCTestCase {
             XCTAssertEqual(0x0000000E, summaryInformation.propertySet0.getProperty(id: 0x0000000E) as Int32?)
             XCTAssertEqual(0x00000DE5, summaryInformation.propertySet0.getProperty(id: 0x0000000F) as Int32?)
             XCTAssertEqual(0x00004F38, summaryInformation.propertySet0.getProperty(id: 0x00000010) as Int32?)
-            XCTAssertEqual("Microsoft Office Word\0\0", summaryInformation.propertySet0.getProperty(id: 0x00000012) as String?)
+            XCTAssertEqual("Microsoft Office Word", summaryInformation.propertySet0.getProperty(id: 0x00000012) as String?)
             XCTAssertEqual(0x00000000, summaryInformation.propertySet0.getProperty(id: 0x00000013) as Int32?)
             XCTAssertNil(summaryInformation.propertySet0.dictionary)
             XCTAssertNil(summaryInformation.propertySet1)
@@ -126,8 +126,4 @@ final class PropertySetStreamTests: XCTestCase {
             print(summaryInformation)
         }
     }
-
-    static var allTests = [
-        ("testExample", testExample),
-    ]
 }

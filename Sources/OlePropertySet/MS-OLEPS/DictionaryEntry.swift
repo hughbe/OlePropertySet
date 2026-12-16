@@ -33,24 +33,12 @@ internal struct DictionaryEntry {
         /// Name (variable): If the property set's CodePage property has the value CP_WINUNICODE (0x04B0), MUST be a null-terminated array of
         /// 16-bit Unicode characters, followed by zero padding to a multiple of 4 bytes. Otherwise, MUST be a null-terminated array of 8-bit
         /// characters from the code page identified by the CodePage property and MUST NOT be padded.
-        if codePage == CodePageString.CP_WINUNICODE {
+        if codePage == CP_WINUNICODE {
             let startPosition = dataStream.position
-            self.name = try dataStream.readString(count: Int(self.length * 2) - 2, encoding: .utf16LittleEndian)!
-            let newPosition = dataStream.position + 2
-            if newPosition > dataStream.count {
-                throw PropertySetError.corrupted
-            }
-
-            dataStream.position = newPosition
+            self.name = try dataStream.readUnicodeText(characterCount: length)
             try dataStream.readPadding(fromStart: startPosition)
         } else {
-            self.name = try dataStream.readString(count: Int(self.length) - 1, encoding: .ascii)!
-            let newPosition = dataStream.position + 1
-            if newPosition > dataStream.count {
-                throw PropertySetError.corrupted
-            }
-
-            dataStream.position = newPosition
+            self.name = try dataStream.readText(count: length, codePage: codePage)
         }
     }
 }

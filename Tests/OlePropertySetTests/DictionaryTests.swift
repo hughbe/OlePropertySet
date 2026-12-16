@@ -55,8 +55,4 @@ final class DictionaryTests: XCTestCase {
             XCTAssertEqual(0, dataStream.remainingCount)
         }
     }
-
-    static var allTests = [
-        ("testExample", testExample),
-    ]
 }

@@ -256,8 +256,4 @@ final class DumpFileTests: XCTestCase {
             print(DumpFileTests.dump(propertyStream: summaryInformation))
         }
     }
-
-    static var allTests = [
-        ("testDump", testDump),
-    ]
 }
