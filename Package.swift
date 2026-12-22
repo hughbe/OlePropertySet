@@ -16,7 +16,7 @@ let package = Package(
         .package(url: "https://github.com/hughbe/DataStream", from: "2.0.0"),
         .package(url: "https://github.com/hughbe/WindowsDataTypes", from: "1.0.0"),
         .package(url: "https://github.com/hughbe/OleAutomationDataTypes", from: "1.0.0"),
-        .package(url: "https://github.com/hughbe/CompoundFileReader", from: "2.1.1"),
+        .package(url: "https://github.com/hughbe/CompoundFileReader", from: "2.1.6"),
         .package(url: "https://github.com/hughbe/CodePages", from: "1.0.1"),
     ],
     targets: [
